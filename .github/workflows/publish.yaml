@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
   id-token: write
 
 jobs:
@@ -21,24 +20,7 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-          scope: '@itsliaaa'
 
-      - run: corepack enable
-      - run: yarn install --no-immutable
-
+      # Auth comes from npm Trusted Publishing (OIDC), so no NPM_TOKEN is needed
       - name: Publish to npm
-        run: npm publish --access public --provenance --tag latest
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - name: Setup GitHub Packages
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          registry-url: https://npm.pkg.github.com
-          scope: '@itsliaaa'
-
-      - name: Publish to GitHub Packages
-        run: npm publish --tag latest
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm publish --access public --tag latest --ignore-scripts
