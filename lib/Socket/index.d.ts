@@ -275,6 +275,7 @@ declare function makeWASocket(config: any): {
         duration: any;
     } | null>;
     newsletterAdminCount: (jid: any) => Promise<any>;
+    newsletterCanPostStatus: (jid: string) => Promise<{ canPost: boolean; canPostMusic: boolean; capabilities: string[] }>;
     newsletterChangeOwner: (jid: any, newOwnerJid: any) => Promise<void>;
     newsletterDemote: (jid: any, userJid: any) => Promise<void>;
     newsletterDelete: (jid: any) => Promise<void>;
@@ -519,4 +520,9 @@ declare function makeWASocket(config: any): {
         enforcementType: any;
     }>;
     fetchNewChatMessageCap: () => Promise<any>;
+    sendNewsletterStatus: (jid: string, content: any, options?: any) => Promise<any>;
+    sendNewsletterStatusReaction: (jid: string, serverId: number | string, reaction?: string, options?: any) => Promise<any>;
+    revokeNewsletterStatus: (jid: string, statusId: string, options?: any) => Promise<any>;
+    getNewsletterStatuses: (jid: string, options?: any) => Promise<any>;
+    getNewsletterStatusUpdates: (jid: string, options?: any) => Promise<any>;
 };

@@ -285,6 +285,7 @@ export function makeCommunitiesSocket(config: any): {
         duration: any;
     } | null>;
     newsletterAdminCount: (jid: any) => Promise<any>;
+    newsletterCanPostStatus: (jid: string) => Promise<{ canPost: boolean; canPostMusic: boolean; capabilities: string[] }>;
     newsletterChangeOwner: (jid: any, newOwnerJid: any) => Promise<void>;
     newsletterDemote: (jid: any, userJid: any) => Promise<void>;
     newsletterDelete: (jid: any) => Promise<void>;
